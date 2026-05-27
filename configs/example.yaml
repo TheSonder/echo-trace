@@ -1,0 +1,26 @@
+# EchoTrace measurement configuration — example.
+# Copy and edit for each campaign.
+
+instrument:
+  type: fieldfox
+  visa_address: TCPIP0::192.168.0.1::5025::SOCKET
+  timeout_ms: 5000
+
+measurement:
+  kind: spectrum         # spectrum | power | cir
+  center_freq_hz: 28.0e9
+  span_hz: 100.0e6
+  resolution_bw_hz: 100.0e3
+  num_points: 1001
+  averaging: 4
+
+# CIR-specific block, only used when measurement.kind == cir
+cir:
+  bandwidth_hz: 100.0e6
+  num_taps: 256
+  window: hann
+
+output:
+  root: ./data
+  format: hdf5           # hdf5 | mat | csv
+  store_metadata: true

@@ -1,0 +1,1 @@
+"""Channel impulse response estimation."""
