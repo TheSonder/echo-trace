@@ -26,7 +26,7 @@ class InstrumentDriver(ABC):
     def identify(self) -> str:
         """Return the instrument identification string (`*IDN?` or equivalent)."""
 
-    def __enter__(self) -> "InstrumentDriver":
+    def __enter__(self) -> InstrumentDriver:
         self.connect()
         return self
 
